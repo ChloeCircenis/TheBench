@@ -40,6 +40,7 @@ This project implements six datacenter software components:
 | Virtual machines / containers | Google Cloud Shell and Docker |
 
 ## System Architecture
+<img width="1002" height="906" alt="Screenshot 2026-12-04 125251" src="https://github.com/user-attachments/assets/6430d4df-2ab8-4809-bbdb-d133e441d53e" />
 
 The application was developed and tested using Google
 Cloud Shell. PostgreSQL, RabbitMQ, and Redis run in
