@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TheBench</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>TheBench</h1>
+        <p>Your people. Your patterns.</p>
+    </header>
+
+    <main>
+        <section id="analytics-dashboard">
+            <h2>Your Social Network</h2>
+
+            <div id="analytics-results" aria-live="polite">
+                Loading analytics...
+            </div>
+        </section>
+        <section>
+            <h2 id="form-title">Add a Friend</h2>
+
+            <form id="friend-form">
+                <label for="nickname">Nickname</label>
+                <input type="text"
+                       id="nickname"
+                       name="nickname"
+                       required>
+
+                {% for field, label in [
+                    ('emotional_support', 'Emotional Support'),
+                    ('trust', 'Trust'),
+                    ('reliability', 'Reliability'),
+                    ('reciprocity', 'Reciprocity'),
+                    ('quality_time', 'Quality Time')
+                ] %}
+
+                    <label for="{{ field }}">{{ label }}</label>
+
+                    <select id="{{ field }}"
+                            name="{{ field }}"
+                            required>
+                        {% for rating in range(1, 6) %}
+                            <option value="{{ rating }}">
+                                {{ rating }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                {% endfor %}
+
+                <button type="submit" id="submit-button">
+                    Add Friend
+                </button>
+
+                <button type="button" id="cancel-button" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Your Friends</h2>
+            <div id="friend-list"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}">
+    </script>
+</body>
+</html>
